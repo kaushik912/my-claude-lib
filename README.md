@@ -10,6 +10,29 @@ Personal library of tested coding-agent skills, agents, commands and rules.
 - `tools/skill-inventory` — scan a tree for `.claude/skills` / `.agents/skills`; JSON of unique skills per project.
 - `tools/agent-porter` — convert/install agents between Claude and Copilot formats ([README](tools/agent-porter/README.md)).
 
+## Skills
+
+| Skill | What it does |
+|---|---|
+| [spec](skills/spec/) | Resumable spec, plan, tasks and TDD workflow |
+| [ticket-split](skills/ticket-split/) | Splits a big request into dependent tickets |
+| [next-ticket](skills/next-ticket/) | Runs the next ready ticket of an epic |
+| [ticket-spec](skills/ticket-spec/) | Runs one feature ticket unattended in a worktree |
+| [ticket-fix](skills/ticket-fix/) | Fixes a bug from a ticket file |
+| [e2e-grill](skills/e2e-grill/) | Discovers end-to-end test scenarios by interview |
+| [e2e-implement](skills/e2e-implement/) | Turns agreed scenarios into automated tests |
+| [code-graph](skills/code-graph/) | Answers codebase structure and impact questions |
+| [explain-drill](skills/explain-drill/) | Interview drill: explain a codebase and get graded |
+| [cavewhat](skills/cavewhat/) | Explains a concept or error in plain language |
+| [cc-guide](skills/cc-guide/) | Answers questions about Claude Code |
+| [freemodelpicker](skills/freemodelpicker/) | Recommends a free-tier LLM for a task |
+| [jdb-attach](skills/jdb-attach/) | Debugs a running Java app with jdb |
+| [jfr](skills/jfr/) | Starts and stops a JFR recording |
+| [jfr-analyze](skills/jfr-analyze/) | Reads a JFR recording and finds bottlenecks |
+| [jira-query](skills/jira-query/) | Searches and updates Jira issues |
+| [mysql-query](skills/mysql-query/) | Queries a project's MySQL database |
+| [pm2bruno](skills/pm2bruno/) | Converts Postman scripts to Bruno |
+
 ## Use in a project: `skill-sync` (skills only)
 
 ```
