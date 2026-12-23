@@ -1,5 +1,5 @@
 ---
-name: e2e-implement
+name: e2e-write-tests
 description: >-
   Turns agreed BDD scenarios from docs/scenarios.md into automated end-to-end
   tests using the project's own test tool (RestAssured, Bruno, Postman,

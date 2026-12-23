@@ -6,6 +6,7 @@ Personal library of tested coding-agent skills, agents, commands and rules.
 
 - `skills/` — all skills (top-level so `gh skill` finds them). `skill-sync` installs them into projects as `.agents/skills/<name>` and `.claude/skills/<name>`.
 - `claude/{agents,commands,rules}` — Claude Code agents, commands, rules (installed into projects' `.claude/` by `skill-sync --kind`).
+- `registry/` — third-party skills vendored from GitHub, sources recorded in `skills-lock.json`: caveman (plus commit, stats), codebase-to-course, debug-live, debug-mode, find-docs, find-skills, java-springboot, karpathy-guidelines, langsmith (dataset, evaluator, trace), spring-ai-mcp-server-patterns.
 - `tools/skill-sync` — install/pull/push skills between this lib and projects ([README](tools/skill-sync/README.md)).
 - `tools/skill-inventory` — scan a tree for `.claude/skills` / `.agents/skills`; JSON of unique skills per project.
 - `tools/agent-porter` — convert/install agents between Claude and Copilot formats ([README](tools/agent-porter/README.md)).
@@ -20,12 +21,10 @@ Personal library of tested coding-agent skills, agents, commands and rules.
 | [ticket-spec](skills/ticket-spec/) | Runs one feature ticket unattended in a worktree |
 | [ticket-fix](skills/ticket-fix/) | Fixes a bug from a ticket file |
 | [e2e-grill](skills/e2e-grill/) | Discovers end-to-end test scenarios by interview |
-| [e2e-implement](skills/e2e-implement/) | Turns agreed scenarios into automated tests |
-| [code-graph](skills/code-graph/) | Answers codebase structure and impact questions |
+| [e2e-write-tests](skills/e2e-write-tests/) | Turns agreed scenarios into automated tests |
 | [explain-drill](skills/explain-drill/) | Interview drill: explain a codebase and get graded |
 | [cavewhat](skills/cavewhat/) | Explains a concept or error in plain language |
 | [cc-guide](skills/cc-guide/) | Answers questions about Claude Code |
-| [freemodelpicker](skills/freemodelpicker/) | Recommends a free-tier LLM for a task |
 | [jdb-attach](skills/jdb-attach/) | Debugs a running Java app with jdb |
 | [jfr](skills/jfr/) | Starts and stops a JFR recording |
 | [jfr-analyze](skills/jfr-analyze/) | Reads a JFR recording and finds bottlenecks |
