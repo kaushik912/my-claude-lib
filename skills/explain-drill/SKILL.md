@@ -7,7 +7,7 @@ description: >-
   to prepare for system/codebase walkthrough interviews. Do not explain the
   code up front.
 license: MIT
-compatibility: "Requires Read/Grep/Glob-equivalent tool access; code-graph tools optional"
+compatibility: "Requires Read/Grep/Glob-equivalent tool access"
 metadata:
   author: kaushik912
   version: "1.0.0"
@@ -30,8 +30,8 @@ Then stop and wait. Do not reveal anything about the code.
 
 ## Phase 2: Grade (after the user explains)
 
-1. Skim the code for ground truth. Prefer structure (graph tools, file tree,
-   entry points) over full reads.
+1. Skim the code for ground truth. Prefer structure (file tree, entry
+   points) over full reads.
 2. Score /10 each: purpose, component roles, data structures, flow accuracy,
    trade-offs. Show total.
 3. List: right / wrong / missed. Concise, quote the class or method names.

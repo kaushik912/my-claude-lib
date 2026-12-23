@@ -36,14 +36,14 @@
     },
     {
       "name": "api-testing",
-      "version": "0.2.0",
-      "description": "API testing with Bruno: convert Postman scripts, brainstorm and implement test scenarios",
+      "version": "0.3.0",
+      "description": "API testing with Bruno: convert Postman scripts, brainstorm test scenarios and write tests for them",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/pm2bruno",
         "./skills/e2e-grill",
-        "./skills/e2e-implement"
+        "./skills/e2e-write-tests"
       ]
     },
     {
@@ -59,14 +59,13 @@
     },
     {
       "name": "everyday-helpers",
-      "version": "0.3.0",
-      "description": "Plain-language explanations, free-tier LLM picks, and cheap Claude Code Q&A via Haiku",
+      "version": "0.4.0",
+      "description": "Plain-language explanations and cheap Claude Code Q&A via Haiku",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/cavewhat",
-        "./skills/cc-guide",
-        "./skills/freemodelpicker"
+        "./skills/cc-guide"
       ]
     },
     {
@@ -77,16 +76,6 @@
       "strict": false,
       "skills": [
         "./skills/explain-drill"
-      ]
-    },
-    {
-      "name": "code-analysis",
-      "version": "0.1.0",
-      "description": "Fast codebase analysis via the codebase-memory-mcp code graph: architecture, callers, impact of changes",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/code-graph"
       ]
     }
   ]

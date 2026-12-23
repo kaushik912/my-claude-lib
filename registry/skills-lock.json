@@ -1,83 +1,91 @@
 {
-  "version": 1,
   "skills": {
     "caveman": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
+      "computedHash": "a2286803d073dbaece82d9f096a9efee4b301968bd6ce98c6975c6f82ac9b8c6",
       "skillPath": "skills/caveman/SKILL.md",
-      "computedHash": "eb52a145a708818af3c45ecd9658520611d615b67a8bb2064582950f3bd4b6de"
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
     },
     "caveman-commit": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
+      "computedHash": "2c1472fb59eedd3cfba0b6512dc470a00287343ade421db55c21a6fb52afbe86",
       "skillPath": "skills/caveman-commit/SKILL.md",
-      "computedHash": "b416cf134b0f33ddadeca7977aebdbb2d3db79a166d0fce2e1aabeec98132766"
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
     },
     "caveman-stats": {
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github",
+      "computedHash": "848acb16585f0d10a775a8cbd7e282cf4f2f136cd13d7c0060c49e89e959c82b",
       "skillPath": "skills/caveman-stats/SKILL.md",
-      "computedHash": "f59785c3571b4016fda470fef975adf48af2b29cac0df0ad43c8c8a8d1bd8f88"
+      "source": "JuliusBrussee/caveman",
+      "sourceType": "github"
+    },
+    "codebase-to-course": {
+      "commit": "ff8837ecf8e9f6ce9874ffa42e42633394a52a00",
+      "computedHash": "72fcf8882887240f5730e450d8e37e8848eba249ee72a5222f728fe9be75afc9",
+      "skillPath": "SKILL.md",
+      "source": "zarazhangrui/codebase-to-course",
+      "sourceType": "github"
     },
     "debug-live": {
-      "source": "microsoft/DebugMCP",
-      "sourceType": "github",
+      "computedHash": "73646c98123d6ea44beb18033b21fd968f5c02760b9b1f3621248c6a2253e89d",
       "skillPath": "skills/debug-live/SKILL.md",
-      "computedHash": "2a6e6002bee87de38b67daf7adb068675722cfe307d2b21f6e26721e34e4227b"
+      "source": "microsoft/DebugMCP",
+      "sourceType": "github"
     },
     "debug-mode": {
-      "source": "doraemonkeys/claude-code-debug-mode",
-      "sourceType": "github",
+      "computedHash": "e0f837a5120b4c64682ca5fc67b3553d7be8423d1f2ef11501b27fba17d8bbc3",
       "skillPath": "debug-mode/SKILL.md",
-      "computedHash": "9c73cf3dbe7e86f42ebfce6658f450ad25498dcff89269eff6fa06a227076e6a"
+      "source": "doraemonkeys/claude-code-debug-mode",
+      "sourceType": "github"
     },
     "find-docs": {
-      "source": "upstash/context7",
-      "sourceType": "github",
+      "computedHash": "a405558612e705e94d826b86c8dcc281c1b1434ad6d1378e058cd321cd4cf728",
       "skillPath": "skills/find-docs/SKILL.md",
-      "computedHash": "93ec2d2786d7e83973252383875c4f345a2ee7cbbd08a1ab38e5201b214640ee"
+      "source": "upstash/context7",
+      "sourceType": "github"
     },
     "find-skills": {
-      "source": "vercel-labs/skills",
-      "sourceType": "github",
+      "commit": "cf40f6eb937e8ec9212250622e95d59b276f6802",
+      "computedHash": "049631f8f56e3cab50f24a50e0f05aaa2ba8f0181e68e15b4566dad0e5c03883",
       "skillPath": "skills/find-skills/SKILL.md",
-      "computedHash": "b146008599c31057cef1c145774cea5d5afb30e8f43fa802e47a4b461419aaaf"
+      "source": "vercel-labs/skills",
+      "sourceType": "github"
     },
     "java-springboot": {
-      "source": "github/awesome-copilot",
-      "sourceType": "github",
+      "computedHash": "82195ffee03b3e75b525d315c389dce32ce048145a5f9ce5a5fb6da45b616c9d",
       "skillPath": "skills/java-springboot/SKILL.md",
-      "computedHash": "f1b9c6b1277178fc33e5a612761c1cd1cf6ab5f946d05d69d52026d142c0a0c1"
+      "source": "github/awesome-copilot",
+      "sourceType": "github"
     },
     "karpathy-guidelines": {
-      "source": "forrestchang/andrej-karpathy-skills",
-      "sourceType": "github",
+      "computedHash": "e64131803b0a34b8c39afc11338a74f8305cf8f69f750620bdf6cb38f6865c52",
       "skillPath": "skills/karpathy-guidelines/SKILL.md",
-      "computedHash": "41e8ca055bbde13d240776a14a076a59614057200340c243130a76ba4e64cac8"
+      "source": "forrestchang/andrej-karpathy-skills",
+      "sourceType": "github"
     },
     "langsmith-dataset": {
-      "source": "langchain-ai/langsmith-skills",
-      "sourceType": "github",
+      "computedHash": "7ea8b94cec838c455d1f408e9a3053ed78d7cfdf009264b8ccd5b4ab43297beb",
       "skillPath": "config/skills/langsmith-dataset/SKILL.md",
-      "computedHash": "38c4ed7c09f14948243ace1b2e55c9baa356954ce1e17deace33745f443fa79b"
+      "source": "langchain-ai/langsmith-skills",
+      "sourceType": "github"
     },
     "langsmith-evaluator": {
-      "source": "langchain-ai/langsmith-skills",
-      "sourceType": "github",
+      "computedHash": "27a7d6d0d646d27fde6df52c454b7b560996daed7a72dd34836088a196122906",
       "skillPath": "config/skills/langsmith-evaluator/SKILL.md",
-      "computedHash": "19c3706c96c069a20f3484742e5c6c013f2e8cc645c58fdcc89b9a79b8fe802f"
+      "source": "langchain-ai/langsmith-skills",
+      "sourceType": "github"
     },
     "langsmith-trace": {
-      "source": "langchain-ai/langsmith-skills",
-      "sourceType": "github",
+      "computedHash": "1c111fe712ae868285fde79d60e77e740caa1f228b363ba64bd8f9dc1b24bd26",
       "skillPath": "config/skills/langsmith-trace/SKILL.md",
-      "computedHash": "b450dadea70507f0405c33b8171ee927b221f679e0e9f650d49176e512084cfa"
+      "source": "langchain-ai/langsmith-skills",
+      "sourceType": "github"
     },
     "spring-ai-mcp-server-patterns": {
-      "source": "giuseppe-trisciuoglio/developer-kit",
-      "sourceType": "github",
+      "computedHash": "5b527a52b747c2005927fe9e4d552b3ed6d5f39d1ff38e429aa2983833df1e53",
       "skillPath": "plugins/developer-kit-java/skills/spring-ai-mcp-server-patterns/SKILL.md",
-      "computedHash": "791513be92f50bc3a927ab7072b24f0dea8f6281bf6c745d75f2e202334b853a"
+      "source": "giuseppe-trisciuoglio/developer-kit",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
