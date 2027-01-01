@@ -21,7 +21,7 @@ Personal library of tested coding-agent skills, agents, commands and rules.
 | [ticket-spec](skills/ticket-spec/) | Runs one feature ticket unattended in a worktree |
 | [ticket-fix](skills/ticket-fix/) | Fixes a bug from a ticket file |
 | [e2e-grill](skills/e2e-grill/) | Discovers end-to-end test scenarios by interview |
-| [e2e-write-tests](skills/e2e-write-tests/) | Turns agreed scenarios into automated tests |
+| [code-lessons](skills/code-lessons/) | Asks a few questions, then writes a tutorial document on how a repo works |
 | [explain-drill](skills/explain-drill/) | Interview drill: explain a codebase and get graded |
 | [cavewhat](skills/cavewhat/) | Explains a concept or error in plain language |
 | [cc-guide](skills/cc-guide/) | Answers questions about Claude Code |
