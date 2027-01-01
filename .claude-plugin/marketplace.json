@@ -36,14 +36,13 @@
     },
     {
       "name": "api-testing",
-      "version": "0.3.0",
-      "description": "API testing with Bruno: convert Postman scripts, brainstorm test scenarios and write tests for them",
+      "version": "0.4.0",
+      "description": "API testing with Bruno: convert Postman scripts and brainstorm test scenarios",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/pm2bruno",
-        "./skills/e2e-grill",
-        "./skills/e2e-write-tests"
+        "./skills/e2e-grill"
       ]
     },
     {
@@ -59,13 +58,14 @@
     },
     {
       "name": "everyday-helpers",
-      "version": "0.4.0",
-      "description": "Plain-language explanations and cheap Claude Code Q&A via Haiku",
+      "version": "0.5.0",
+      "description": "Plain-language explanations, codebase tutorial documents and cheap Claude Code Q&A via Haiku",
       "source": "./",
       "strict": false,
       "skills": [
         "./skills/cavewhat",
-        "./skills/cc-guide"
+        "./skills/cc-guide",
+        "./skills/code-lessons"
       ]
     },
     {

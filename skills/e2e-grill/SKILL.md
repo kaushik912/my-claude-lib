@@ -10,7 +10,7 @@ license: MIT
 compatibility: "Requires Read/Grep/Glob/Write-equivalent tool access"
 metadata:
   author: kaushik912
-  version: "1.0.0"
+  version: "1.1.0"
   category: development
   tags: ["e2e", "scenarios", "bdd", "test-planning"]
 ---
@@ -48,11 +48,19 @@ anything that is a guess about intended behavior.
 ## 4. Confirm and save
 
 User drops, edits, or approves. Nothing is written before that. Then add the
-approved scenarios to `docs/scenarios.md`, one `##` section per category, one
-block per scenario:
+approved scenarios to `docs/scenarios.md`, one block per scenario. The file
+always reads what is expected to work first, then the corner cases:
+
+1. `## Expected to work`: the happy paths of every category.
+2. `## Corner cases: <category>`: one section per category, most important first.
 
 ```markdown
-## Sign-up
+## Expected to work
+
+### SCN-003: Sign up with a new email
+...
+
+## Corner cases: sign-up
 
 ### SCN-004: Email already taken
 Status: proposed
@@ -67,8 +75,11 @@ Why: duplicate accounts break login
 - New scenarios start as `Status: proposed`. Moving to `agreed` is a human
   decision (review by the team). Never set it yourself.
 - Steps are plain English, no code, no tool names.
-- Edit only the current category's section. Save before moving on, even if the
-  user stops here.
+- Add or change only the current category's scenarios: its happy paths under
+  `## Expected to work`, the rest in its corner-case section. Save before moving
+  on, even if the user stops here.
+- If an existing file has another layout, offer to reorder it, keeping IDs,
+  steps and statuses unchanged.
 
 Then ask whether to explore another category or stop.
 
