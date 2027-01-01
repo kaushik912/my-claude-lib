@@ -1,122 +1,138 @@
 ---
 name: code-lessons
 description: >-
-  Use when the user wants to understand or revisit how a repo's code works:
-  asks a few questions, then writes a neat tutorial document explaining the
-  project from its real code. Triggers: "lessons", "teach me this repo",
+  Use when the user wants to learn or revisit how a repo's code works: gets the
+  app running, has the user fire real requests, then explains what happened
+  inside, and saves the lessons. Triggers: "lessons", "teach me this repo",
   "explain this project in a doc".
 license: MIT
-compatibility: "Requires Read/Grep/Glob/Write-equivalent tool access"
+compatibility: "Requires Read/Grep/Glob/Bash/Write-equivalent tool access"
 metadata:
   author: kaushik912
-  version: "1.0.0"
+  version: "2.1.0"
   category: learning
-  tags: ["learning", "tutorial", "code-reading", "documentation"]
+  tags: ["learning", "tutorial", "code-reading", "test-driven-learning"]
 ---
 
-Write a document so that one read lets the user explain what the code does and
-recognise its coding patterns. An optional "Test it" section lets them practise;
-they check themselves, without scores.
+Test-driven learning: the user learns by running the app, firing a request,
+seeing the result, and only then reading what happened inside. Teach in chat,
+one step at a time, and save the same material as lessons.
 
 Arguments: project path (ask once if missing), optional topic.
 
-## 1. Skim
+## 1. Prepare
 
-Find the entry points, the main flows and the patterns the project shows. Tests
-show intent; docs may be stale, so code wins.
+Find the entry points, main flows, how the app is configured and started, and
+what data it needs. Tests show intent; docs may be stale, so code wins.
 
-Done when you can offer the user real choices by name.
+Check every run command and request yourself before handing it over. Use
+throwaway data (temporary schema, database or directory), clean it up, and stop
+what you started. Ask before starting Docker or other heavy services.
+
+Pick 2-3 happy scenarios, simplest first. Done when you have seen each one's
+real response.
 
 ## 2. Ask
 
-Two or three short rounds, one question per round, each with 2-4 options drawn
-from this repo and a recommended one:
+At most two short rounds, each with 2-4 options drawn from this repo and a
+recommended one:
 
-1. **Focus**: whole project, or a named flow or pattern.
-2. **Background**: which of the project's technologies are new to the user.
-3. **Depth**: overview only, or code walkthrough; with or without "Test it".
-   Skip if already clear.
+1. **Focus**: which flow or scenarios.
+2. **Background and debugging**: which technologies are new, and whether the
+   user wants to step through with breakpoints (IDE or command line).
 
-Stop asking when the user says to just generate; use the recommendations.
+Stop asking when the user says to just start; use the recommendations. If the
+user asks for a document only, skip the waiting in steps 3 and 4 and go to 5.
 
-## 3. Write
+## 3. Get it running
 
-Default is one file, `<project>/lessons/lesson1.md`. Past about 200 lines,
-split into `lesson1.md`, `lesson2.md`, ... (at most 5), one topic each, in
-reading order. If `lessons/` exists, ask before overwriting.
+Give only the bare minimum to get running, copy-pasteable:
 
-Structure:
+- prerequisites, one line (point to existing setup docs);
+- one way to start, preferring the IDE's one-click debug when the user wants
+  breakpoints, plus one terminal command;
+- one request that proves the app is up, with its expected output;
+- the reset command, if runs leave data behind.
+
+Prefer a config profile or env file over a block of exports. Leave out
+troubleshooting, alternative setups and background. Wait until the user has it
+running; if they paste an error, help with that one.
+
+## 4. One scenario at a time
+
+For each happy scenario:
+
+1. **Fire**: give the exact request (`curl` or the stack's equivalent), and ask
+   the user to run it and paste the response. Ask for a one-line prediction
+   first. With breakpoints, name `path:line` and what to inspect there.
+2. **Wait.** Explain only after the user replies. Give no internals beforehand.
+3. **Behind the hood**: compare with their prediction, then show the path as
+   pseudocode with a `path:line` on each step.
+4. **Look**: one command that shows the effect (a query, a read request, a log
+   line).
+
+Pseudocode, not source code: plain verbs, real names, indentation for control
+flow, at most 15 lines. Quote a real line only when its exact syntax is the
+lesson.
+
+```text
+POST /orders
+  controller            api/OrderController:21
+    service, in one transaction      OrderService:30
+      insert order                   :32
+      for each item:
+        claim stock only if enough   StockRepository:18
+      any claim failed -> roll back, 409
+```
+
+Explain each framework feature or term the first time it appears, in more
+detail for technologies the user marked as new. Keep one example (same ids,
+same values) throughout.
+
+## 5. More scenarios worth testing
+
+List 4-6 for the user to try alone, each with the request, a question to
+predict, and a collapsed answer with its pseudocode path. Favour those that
+change the path: rejected input, conflicts, all-or-nothing, repeats,
+concurrency. Where timing matters, say how to force it (a breakpoint that holds
+one request while the other is sent).
+
+Report a bug you find as a bug, with the request that shows it. Leave app code
+unchanged.
+
+## 6. Save
+
+Write `<project>/lessons/lesson1.md` (run it), then `lesson2.md`, ... (at most
+5), one flow each; split past about 200 lines. Ask before overwriting. Put
+explanations and answers inside `<details>` so the file can be replayed: fire
+first, then open.
 
 ```markdown
-# <Project>: how it works
+# <Project>: learn by running it
 
-## The problem
-<3-5 sentences, everyday words, a concrete example with real values>
+## Get it running
+<the bare minimum from step 3, nothing else>
 
-## The picture
-<small ASCII or mermaid diagram, at most 8 boxes>
+## Experiment 1: <scenario>
+**Fire:** <request>
+**Predict:** <question>
+**Breakpoint (optional):** `path:line`, inspect <what>
+<details><summary>What happened</summary>
+<expected response, pseudocode path, command to look>
+</details>
 
-## File map
-<table: file, its one job>
-
-## One request, start to finish
-### Step 1: <what happens>
-`path/File.java:42-55`
-<snippet>
-<what it does and why, 2-4 bullets>
-
-## Patterns
-### <pattern name>
-<the problem it solves, what breaks without it, the code that does it,
-the reusable skeleton in at most 10 lines of pseudocode>
+## More to try
 
 ## In short
-<the whole project as you would say it aloud in 60 seconds>
+<the project as you would say it aloud in 60 seconds>
 ```
 
-Writing rules:
+## 7. Verify
 
-- Snippets are copied from the source, at most 15 lines; mark cuts with `// ...`.
-- Explain each annotation, library call or term the first time it appears,
-  in more detail for technologies the user marked as new.
-- Follow one example (same ids, same amounts) throughout.
-- Mention boilerplate (config, DTOs, getters) once at most.
-- State a "why" only when code, tests or docs support it; otherwise label it
-  "likely".
+Open every cited `path:line` and check it does what the pseudocode says. Run
+every command and request once more against fresh data, and compare with the
+expected output. State a "why" only when code, tests or docs support it;
+otherwise label it "likely".
 
-## 4. Test it (if chosen)
-
-End the last file with this section: 5 items, exactly 3 questions and 2 coding
-exercises.
-
-```markdown
-## Test it
-
-### Q1: <why or what-happens-if question>
-<details><summary>Answer</summary>...</details>
-
-### Exercise 1: <a use case this project does not handle yet>
-**Goal:** <behaviour, with example input and expected output>
-**Add:** `path/NewFile.java`
-
-#### TODO
-<skeleton: real package, imports and signatures; one `// TODO` per step,
-each with a hint naming the existing class or method to copy from>
-
-**Check it:** <a test to add, or command and expected result>
-<details><summary>Extra hint</summary>...</details>
-```
-
-Exercises only add code: new files or new methods, leaving existing behaviour
-as it is. Each reuses a pattern from the document and takes about 30 minutes;
-the second is harder. The skeleton lives in the document, and the user types it
-into the repo.
-
-## 5. Verify
-
-Open every cited `path:line` and compare it with the snippet. Fix mismatches.
-For exercises, confirm each class, method and command they name exists, and
-that the use case is not already implemented.
-
-Done when every snippet, line range and reference matches the source. Reply
-with the files written and anything you could not confirm.
+Done when both checks pass. Reply with the files written and anything you could
+not confirm.

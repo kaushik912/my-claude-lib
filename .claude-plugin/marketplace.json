@@ -58,8 +58,8 @@
     },
     {
       "name": "everyday-helpers",
-      "version": "0.5.0",
-      "description": "Plain-language explanations, codebase tutorial documents and cheap Claude Code Q&A via Haiku",
+      "version": "0.6.0",
+      "description": "Plain-language explanations, learn-by-running codebase lessons and cheap Claude Code Q&A via Haiku",
       "source": "./",
       "strict": false,
       "skills": [
