@@ -9,7 +9,7 @@ license: MIT
 compatibility: "Requires Read/Grep/Glob/Bash/Write-equivalent tool access"
 metadata:
   author: kaushik912
-  version: "2.6.0"
+  version: "2.7.0"
   category: learning
   tags: ["learning", "tutorial", "code-reading", "test-driven-learning"]
 ---
@@ -135,11 +135,20 @@ on it: bullet points summarising each table, its foreign keys and its indexes.
 Text only, no diagrams. Then let the user try the tables: how to connect to the
 project's database (its own client and settings), and a few queries to run.
 
+The final lesson is testing exercises:
+
+- basics of how the project's tests run (runner, app and data setup, commands);
+- a few simple exercises, each a test case that is missing, disabled or not yet
+  implemented, written as Given/When/Then bullets with a collapsed hint;
+- skeleton test code that compiles, fails until implemented, and can pass;
+  exercises that need app changes are marked as stretch.
+
 ## 7. Verify
 
 Open every cited `path:line` and check it does what the pseudocode says. Run
 every command and request once more against fresh data, and compare with the
-expected output. State a "why" only when code, tests or docs support it;
+expected output. Solve each exercise in a throwaway copy to prove it can pass.
+State a "why" only when code, tests or docs support it;
 otherwise label it "likely".
 
 Done when both checks pass. Reply with the files written and anything you could
