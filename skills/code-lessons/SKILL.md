@@ -9,7 +9,7 @@ license: MIT
 compatibility: "Requires Read/Grep/Glob/Bash/Write-equivalent tool access"
 metadata:
   author: kaushik912
-  version: "2.1.0"
+  version: "2.6.0"
   category: learning
   tags: ["learning", "tutorial", "code-reading", "test-driven-learning"]
 ---
@@ -17,6 +17,9 @@ metadata:
 Test-driven learning: the user learns by running the app, firing a request,
 seeing the result, and only then reading what happened inside. Teach in chat,
 one step at a time, and save the same material as lessons.
+
+Style, in chat and in lessons: short bullets over paragraphs, one idea per line,
+with commands and queries the user can run.
 
 Arguments: project path (ask once if missing), optional topic.
 
@@ -42,7 +45,7 @@ recommended one:
    user wants to step through with breakpoints (IDE or command line).
 
 Stop asking when the user says to just start; use the recommendations. If the
-user asks for a document only, skip the waiting in steps 3 and 4 and go to 5.
+user asks for a document only, skip the waiting in steps 3 and 4.
 
 ## 3. Get it running
 
@@ -124,8 +127,13 @@ first, then open.
 ## More to try
 
 ## In short
-<the project as you would say it aloud in 60 seconds>
+<3-5 bullets: how the project works>
 ```
+
+If the code has SQL (migrations, schema files or queries), add one short lesson
+on it: bullet points summarising each table, its foreign keys and its indexes.
+Text only, no diagrams. Then let the user try the tables: how to connect to the
+project's database (its own client and settings), and a few queries to run.
 
 ## 7. Verify
 
